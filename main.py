@@ -1,6 +1,7 @@
 import pygame
+import sys
 from constants import *
-from logger import log_state
+from logger import *
 from player import *
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -31,6 +32,7 @@ def main():
     game_clock = pygame.time.Clock()
     dt = 0
 
+# Sets Screen Pixel Size depending on Constant Variables
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
     while True:
@@ -50,7 +52,16 @@ def main():
         dt = delta_time_passed/1000
 
         updatable.update(dt)
-        print(len(asteroids))
+
+        # Checking to see if player has collided with a asteroid
+        for asteroid in asteroids:
+            potential_collision = asteroid.collides_with(player_one)
+            if potential_collision == True:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
+
         
 
 if __name__ == "__main__":
